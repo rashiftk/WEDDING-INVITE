@@ -138,6 +138,18 @@
             display: none !important;
         }
 
+        /* Scroll-Driven Cartoon Dolls Track */
+        .doll-walk-bob {
+            animation: dollBob 0.55s ease-in-out infinite alternate;
+        }
+        @keyframes dollBob {
+            0% { transform: translateY(0px) rotate(-2deg); }
+            100% { transform: translateY(-4px) rotate(2deg); }
+        }
+        .heart-pop {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+        }
+
         .particle {
             position: fixed;
             pointer-events: none;
@@ -337,6 +349,88 @@
                 </div>
             </div>
         </section>
+
+        <!-- =================================================================
+             SCROLL-DRIVEN GROOM & BRIDE CARTOON DOLLS MEETING STAGE
+        ================================================================== -->
+        <div id="dolls-stage" class="relative bg-gradient-to-b from-emerald-deep via-emerald-royal/95 to-emerald-deep border-b-2 border-gold-classic/40 py-5 px-4 overflow-hidden select-none">
+            <div class="max-w-3xl mx-auto relative h-28 sm:h-32 flex items-end justify-center">
+                <!-- Decorative Golden Path -->
+                <div class="absolute bottom-2 left-4 right-4 h-[2px] bg-gradient-to-r from-transparent via-gold-classic/60 to-transparent"></div>
+
+                <!-- Center Heart / Union Emblem When Dolls Meet -->
+                <div id="dolls-heart" class="heart-pop opacity-0 scale-50 absolute top-1 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gold-classic text-emerald-deep shadow-[0_0_20px_rgba(243,229,171,0.9)]">
+                        <i class="fa-solid fa-heart text-base"></i>
+                    </span>
+                </div>
+
+                <!-- Groom Cartoon Doll (Starts Left, Moves Right on Scroll) -->
+                <div id="groom-doll" class="will-change-transform z-10 flex flex-col items-center" style="transform: translateX(-110px);">
+                    <div class="doll-walk-bob">
+                        <svg class="w-16 h-20 sm:w-20 sm:h-24 drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]" viewBox="0 0 80 96" fill="none">
+                            <!-- Groom Cap / Kufi -->
+                            <path d="M26 20C26 12 54 12 54 20L52 24H28L26 20Z" fill="#f3e5ab" stroke="#aa8222" stroke-width="1.5"/>
+                            <!-- Head -->
+                            <circle cx="40" cy="31" r="11" fill="#fbd3b0" stroke="#8d5b3c" stroke-width="1.5"/>
+                            <!-- Eyes & Smile -->
+                            <circle cx="36.5" cy="30" r="1.4" fill="#1e293b"/>
+                            <circle cx="43.5" cy="30" r="1.4" fill="#1e293b"/>
+                            <path d="M37 35C38.5 37 41.5 37 43 35" stroke="#8d5b3c" stroke-width="1.5" stroke-linecap="round"/>
+                            <!-- Sherwani / Kurta Body -->
+                            <path d="M24 44C24 41 56 41 56 44L59 74H21L24 44Z" fill="#065f46" stroke="#d4af37" stroke-width="1.8"/>
+                            <!-- Gold Collar & Buttons -->
+                            <path d="M36 42L40 52L44 42" stroke="#f3e5ab" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="40" cy="56" r="1.5" fill="#f3e5ab"/>
+                            <circle cx="40" cy="62" r="1.5" fill="#f3e5ab"/>
+                            <!-- Arms -->
+                            <path d="M24 47L16 62" stroke="#065f46" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M56 47L65 57" stroke="#065f46" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="66" cy="58" r="3.5" fill="#fbd3b0"/>
+                            <!-- Legs -->
+                            <rect x="30" y="74" width="7" height="15" rx="3" fill="#fdfbf7" stroke="#d4af37" stroke-width="1.2"/>
+                            <rect x="43" y="74" width="7" height="15" rx="3" fill="#fdfbf7" stroke="#d4af37" stroke-width="1.2"/>
+                            <!-- Shoes -->
+                            <ellipse cx="33.5" cy="90" rx="6" ry="3" fill="#aa8222"/>
+                            <ellipse cx="46.5" cy="90" rx="6" ry="3" fill="#aa8222"/>
+                        </svg>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-widest text-gold-champagne font-semibold -mt-1">Groom</span>
+                </div>
+
+                <!-- Bride Cartoon Doll (Starts Right, Moves Left on Scroll) -->
+                <div id="bride-doll" class="will-change-transform z-10 flex flex-col items-center" style="transform: translateX(110px);">
+                    <div class="doll-walk-bob">
+                        <svg class="w-16 h-20 sm:w-20 sm:h-24 drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]" viewBox="0 0 80 96" fill="none">
+                            <!-- Hijab / Dupatta Hood -->
+                            <path d="M23 33C23 16 57 16 57 33C59 45 55 56 40 56C25 56 21 45 23 33Z" fill="#fdfbf7" stroke="#d4af37" stroke-width="1.8"/>
+                            <!-- Gold Veil Trim -->
+                            <path d="M25 27C32 21 48 21 55 27" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Face -->
+                            <circle cx="40" cy="33" r="9.5" fill="#fbd3b0"/>
+                            <!-- Eyes & Blush -->
+                            <circle cx="36.5" cy="32" r="1.4" fill="#1e293b"/>
+                            <circle cx="43.5" cy="32" r="1.4" fill="#1e293b"/>
+                            <circle cx="34.5" cy="35" r="2" fill="#fda4af" fill-opacity="0.6"/>
+                            <circle cx="45.5" cy="35" r="2" fill="#fda4af" fill-opacity="0.6"/>
+                            <path d="M37.5 36.5C39 38.2 41 38.2 42.5 36.5" stroke="#be123c" stroke-width="1.5" stroke-linecap="round"/>
+                            <!-- Bridal Dress / Lehenga -->
+                            <path d="M27 52H53L62 86H18L27 52Z" fill="#064e3b" stroke="#d4af37" stroke-width="1.8"/>
+                            <!-- Gold Border Embroidery -->
+                            <path d="M20 79H60" stroke="#f3e5ab" stroke-width="2.2" stroke-dasharray="4 3"/>
+                            <path d="M29 53L40 66L51 53" stroke="#f3e5ab" stroke-width="1.5" fill="none"/>
+                            <!-- Arm reaching toward Groom -->
+                            <path d="M27 55L15 61" stroke="#064e3b" stroke-width="4.5" stroke-linecap="round"/>
+                            <circle cx="14" cy="61.5" r="3.2" fill="#fbd3b0"/>
+                            <!-- Feet -->
+                            <ellipse cx="32" cy="88" rx="5" ry="2.5" fill="#f3e5ab"/>
+                            <ellipse cx="48" cy="88" rx="5" ry="2.5" fill="#f3e5ab"/>
+                        </svg>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-widest text-gold-light font-semibold -mt-1">Bride</span>
+                </div>
+            </div>
+        </div>
 
         <!-- COUPLE & FAMILY DETAILS SECTION -->
         <section id="couple-details" class="ivory-arabesque-bg text-emerald-deep py-20 sm:py-28 px-4 sm:px-6 relative border-b-4 border-gold-classic/50">
@@ -678,7 +772,6 @@
                 setTimeout(createGoldenParticle, i * 60);
             }
 
-            // Show all reveal sections immediately so mobile scroll never leaves blank blocks
             document.querySelectorAll('.reveal, .reveal-scale').forEach(el => {
                 el.classList.add('active');
             });
@@ -686,6 +779,7 @@
             setTimeout(() => {
                 cover.classList.add('hidden-cover');
                 window.scrollTo({ top: 0, behavior: 'instant' });
+                updateDollsOnScroll();
             }, 850);
         }
 
@@ -695,6 +789,40 @@
                 e.preventDefault();
                 openInvitation();
             }, { passive: false });
+        }
+
+        // Scroll-Driven Groom & Bride Dolls Meeting Animation
+        const dollsStage = document.getElementById('dolls-stage');
+        const groomDoll = document.getElementById('groom-doll');
+        const brideDoll = document.getElementById('bride-doll');
+        const dollsHeart = document.getElementById('dolls-heart');
+
+        function updateDollsOnScroll() {
+            if (!dollsStage || !groomDoll || !brideDoll) return;
+            const rect = dollsStage.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+
+            // Progress from 0 (entering bottom of screen) to 1 (reaching upper-middle of screen)
+            const start = vh * 0.92;
+            const end = vh * 0.36;
+            const rawProgress = (start - rect.top) / (start - end);
+            const progress = Math.max(0, Math.min(1, rawProgress));
+
+            const maxOffset = Math.min(125, window.innerWidth * 0.24);
+            const currentOffset = maxOffset * (1 - progress);
+
+            groomDoll.style.transform = `translateX(${-currentOffset}px)`;
+            brideDoll.style.transform = `translateX(${currentOffset}px)`;
+
+            if (dollsHeart) {
+                if (progress > 0.85) {
+                    dollsHeart.style.opacity = '1';
+                    dollsHeart.style.transform = 'translateX(-50%) scale(1)';
+                } else {
+                    dollsHeart.style.opacity = '0';
+                    dollsHeart.style.transform = 'translateX(-50%) scale(0.5)';
+                }
+            }
         }
 
         function createGoldenParticle() {
@@ -727,9 +855,11 @@
                     el.classList.add('active');
                 }
             });
+            updateDollsOnScroll();
         }
 
         window.addEventListener('scroll', revealOnScroll, { passive: true });
+        window.addEventListener('resize', updateDollsOnScroll, { passive: true });
         window.addEventListener('load', revealOnScroll);
         setTimeout(revealOnScroll, 400);
 
