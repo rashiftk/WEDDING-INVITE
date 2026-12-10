@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nikkah Invitation | Shahana &amp; Mohammed K</title>
+  <title>Nikkah Invitation — Shahana &amp; Mohammed K</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Cinzel:wght@400;600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
-      --emerald-deep: #062119;
-      --emerald-mid: #0c3b2c;
-      --emerald-soft: #14533e;
-      --gold: #d8b467;
-      --gold-bright: #f2d58b;
-      --gold-dim: rgba(216, 180, 103, 0.35);
-      --ivory: #fbf7ee;
-      --ivory-muted: rgba(251, 247, 238, 0.78);
+      --bg-deep: #051c15;
+      --bg-card: rgba(9, 44, 33, 0.78);
+      --bg-card-hover: rgba(13, 60, 45, 0.92);
+      --gold: #d9b366;
+      --gold-light: #f4d896;
+      --gold-border: rgba(217, 179, 102, 0.34);
+      --cream: #fbf6eb;
+      --cream-soft: rgba(251, 246, 235, 0.8);
     }
 
     * {
@@ -30,512 +30,711 @@
     }
 
     body {
-      background-color: var(--emerald-deep);
-      color: var(--ivory);
+      background: radial-gradient(circle at 50% 0%, #0d3d2e 0%, var(--bg-deep) 68%);
+      color: var(--cream);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* Subtle Islamic geometric pattern background */
-    .bg-pattern {
+    /* Ambient Starfield & Geometric Overlay */
+    .stars-layer {
       position: fixed;
       inset: 0;
-      z-index: 0;
       pointer-events: none;
-      opacity: 0.07;
-      background-image: radial-gradient(var(--gold) 1px, transparent 1px),
-                        radial-gradient(var(--gold) 1px, var(--emerald-deep) 1px);
-      background-size: 36px 36px;
-      background-position: 0 0, 18px 18px;
+      z-index: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(244, 216, 150, 0.55), transparent),
+        radial-gradient(1px 1px at 28% 72%, rgba(244, 216, 150, 0.4), transparent),
+        radial-gradient(2px 2px at 64% 24%, rgba(244, 216, 150, 0.5), transparent),
+        radial-gradient(1.2px 1.2px at 82% 62%, rgba(244, 216, 150, 0.45), transparent),
+        radial-gradient(1px 1px at 45% 88%, rgba(244, 216, 150, 0.35), transparent),
+        radial-gradient(1.8px 1.8px at 90% 15%, rgba(244, 216, 150, 0.5), transparent);
     }
 
-    /* Opening Cover Overlay */
-    #cover {
+    /* Hanging Lanterns */
+    .lanterns-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      pointer-events: none;
+    }
+
+    .lantern {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: swing 4.8s ease-in-out infinite;
+    }
+
+    .lantern.right {
+      animation-delay: -2.2s;
+    }
+
+    @keyframes swing {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+
+    .lantern-cord {
+      width: 1.5px;
+      height: 58px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+    }
+
+    .lantern-cap {
+      width: 26px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 6px 6px 2px 2px;
+    }
+
+    .lantern-body {
+      width: 34px;
+      height: 46px;
+      border-radius: 16px;
+      border: 1.5px solid var(--gold-light);
+      background: radial-gradient(circle, rgba(244, 216, 150, 0.55), rgba(217, 179, 102, 0.14));
+      box-shadow: 0 0 22px rgba(244, 216, 150, 0.38);
+    }
+
+    .lantern-tip {
+      width: 8px;
+      height: 10px;
+      background: var(--gold);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    /* Wax Seal Opening Screen */
+    #seal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 60;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 2rem;
-      background: radial-gradient(circle at top, #104937 0%, #062119 72%);
-      transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s ease;
+      background: radial-gradient(circle at center, #0e4231 0%, #041711 80%);
+      transition: opacity 0.95s ease, visibility 0.95s ease, transform 0.95s ease;
     }
 
-    #cover.opened {
+    #seal-overlay.open {
       opacity: 0;
-      transform: scale(1.05);
       visibility: hidden;
+      transform: scale(1.06);
       pointer-events: none;
     }
 
-    .bismillah-ar {
+    .seal-bismillah {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      color: var(--gold-bright);
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.04em;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      color: var(--gold-light);
+      margin-bottom: 0.6rem;
     }
 
-    .cover-sub {
+    .seal-tagline {
       font-family: 'Cinzel', serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.25em;
+      font-size: 0.78rem;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--ivory-muted);
-      margin-bottom: 1.5rem;
+      color: var(--cream-soft);
+      margin-bottom: 1.4rem;
     }
 
-    .cover-names {
+    .seal-couple {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.4rem, 8vw, 4.2rem);
+      font-size: clamp(2.5rem, 8vw, 4.4rem);
       font-weight: 600;
-      line-height: 1.1;
-      color: var(--ivory);
-      margin-bottom: 2.2rem;
+      line-height: 1.08;
+      margin-bottom: 2.4rem;
     }
 
-    .cover-names span {
+    .seal-couple em {
       display: block;
-      font-style: italic;
-      font-size: 0.55em;
       color: var(--gold);
-      margin: 0.25rem 0;
+      font-size: 0.58em;
+      margin: 0.2rem 0;
     }
 
-    .wax-seal-btn {
-      width: 118px;
-      height: 118px;
+    .wax-btn {
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
-      border: 2px solid var(--gold-bright);
-      background: radial-gradient(circle at 35% 30%, #f5da96, #c89d47 70%, #8f6a22);
-      color: #072219;
+      border: 2px solid var(--gold-light);
+      background: radial-gradient(circle at 32% 28%, #f8df9c, #c79b43 72%, #86611c);
+      color: #051c15;
       font-family: 'Cinzel', serif;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 0 8px rgba(216, 180, 103, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), 0 0 0 10px rgba(217, 179, 102, 0.14);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0.75rem;
     }
 
-    .wax-seal-btn:hover {
+    .wax-btn:hover {
       transform: scale(1.06);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 12px rgba(216, 180, 103, 0.22);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6), 0 0 0 14px rgba(217, 179, 102, 0.24);
     }
 
-    /* Main Invitation Content */
-    main {
+    /* Main Content Container */
+    .container {
       position: relative;
-      z-index: 1;
-      max-width: 780px;
+      z-index: 2;
+      max-width: 820px;
       margin: 0 auto;
-      padding: 3.5rem 1.35rem 6.5rem;
+      padding: 1rem 1.35rem 6.5rem;
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(30px);
       transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reveal.visible {
+    .reveal.show {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .arch-card {
-      background: linear-gradient(180deg, rgba(12, 59, 44, 0.72) 0%, rgba(6, 33, 25, 0.88) 100%);
-      border: 1px solid var(--gold-dim);
-      border-top-left-radius: 190px;
-      border-top-right-radius: 190px;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-      padding: 3.5rem 1.75rem 2.75rem;
+    /* Hero Arch Card */
+    .hero-arch {
+      background: linear-gradient(180deg, rgba(13, 62, 46, 0.82) 0%, rgba(6, 28, 21, 0.94) 100%);
+      border: 1px solid var(--gold-border);
+      border-top-left-radius: 220px;
+      border-top-right-radius: 220px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      padding: 3.8rem 1.8rem 3rem;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      margin-bottom: 2rem;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.42);
+      margin-bottom: 2.2rem;
     }
 
-    .section-card {
-      background: rgba(12, 59, 44, 0.55);
-      border: 1px solid var(--gold-dim);
-      border-radius: 20px;
-      padding: 2rem 1.5rem;
-      margin-bottom: 1.75rem;
-      text-align: center;
-      backdrop-filter: blur(6px);
+    .arabic-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.9rem, 5.5vw, 2.9rem);
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
     }
 
-    .label-gold {
+    .eyebrow {
       font-family: 'Cinzel', serif;
       font-size: 0.78rem;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.9rem;
     }
 
-    .dua-text {
+    .quran-quote {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.25rem;
-      color: var(--ivory-muted);
-      margin: 0.75rem auto 1.5rem;
-      max-width: 540px;
-      line-height: 1.5;
+      font-size: 1.28rem;
+      line-height: 1.55;
+      color: var(--cream-soft);
+      max-width: 580px;
+      margin: 0 auto 2rem;
     }
 
-    .couple-grid {
+    .names-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .name-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 8.5vw, 4.3rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--cream);
+    }
+
+    .connector {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+
+    .gold-divider {
+      width: 140px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1.4rem auto;
+    }
+
+    /* Family Details Grid */
+    .family-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.75rem;
-      margin-top: 1.5rem;
+      gap: 1.5rem;
+      margin-bottom: 2.2rem;
     }
 
-    @media (min-width: 640px) {
-      .couple-grid {
-        grid-template-columns: 1fr auto 1fr;
-        align-items: center;
+    @media (min-width: 680px) {
+      .family-grid {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
-    .person-box h2 {
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 2.1rem 1.6rem;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .card h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       font-weight: 600;
-      color: var(--gold-bright);
-      margin-bottom: 0.35rem;
+      color: var(--gold-light);
+      margin-bottom: 0.45rem;
     }
 
-    .person-box p {
-      font-size: 0.94rem;
-      line-height: 1.55;
-      color: var(--ivory-muted);
-    }
-
-    .amp {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 2.2rem;
+    .role-tag {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
       color: var(--gold);
+      margin-bottom: 0.9rem;
     }
 
-    .date-display {
+    .card p {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--cream-soft);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Event & Countdown Section */
+    .event-section {
+      margin-bottom: 2.2rem;
+    }
+
+    .date-main {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.7rem, 5vw, 2.35rem);
+      font-size: clamp(1.85rem, 5.5vw, 2.55rem);
       font-weight: 600;
-      color: var(--ivory);
-      margin-bottom: 0.35rem;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
     }
 
-    .hijri-date {
-      color: var(--gold-bright);
-      font-size: 1rem;
-      margin-bottom: 0.75rem;
+    .hijri-main {
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      margin-bottom: 0.9rem;
     }
 
-    .time-badge {
+    .time-pill {
       display: inline-block;
-      padding: 0.45rem 1.2rem;
+      padding: 0.5rem 1.35rem;
       border-radius: 999px;
       border: 1px solid var(--gold);
-      background: rgba(216, 180, 103, 0.12);
-      color: var(--gold-bright);
-      font-weight: 500;
-      font-size: 0.95rem;
+      background: rgba(217, 179, 102, 0.14);
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
     }
 
-    .countdown-grid {
+    .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.65rem;
-      margin-top: 1.25rem;
+      gap: 0.7rem;
+      max-width: 560px;
+      margin: 0 auto;
     }
 
-    .count-box {
-      background: rgba(6, 33, 25, 0.75);
-      border: 1px solid var(--gold-dim);
-      border-radius: 14px;
-      padding: 0.9rem 0.4rem;
+    .time-box {
+      background: rgba(5, 28, 21, 0.82);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 1rem 0.4rem;
     }
 
-    .count-num {
+    .time-num {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.35rem, 4.5vw, 2rem);
+      font-size: clamp(1.4rem, 4.5vw, 2.1rem);
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--gold-light);
     }
 
-    .count-label {
+    .time-lbl {
       font-size: 0.72rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--ivory-muted);
-      margin-top: 0.2rem;
+      color: var(--cream-soft);
+      margin-top: 0.25rem;
     }
 
-    .venue-name {
+    /* Venue & Actions */
+    .venue-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
+      font-size: 2rem;
       font-weight: 600;
-      color: var(--gold-bright);
+      color: var(--gold-light);
       margin-bottom: 0.35rem;
     }
 
-    .venue-sub {
-      color: var(--ivory-muted);
-      margin-bottom: 1.35rem;
-      font-size: 0.96rem;
+    .venue-place {
+      color: var(--cream-soft);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
     }
 
-    .btn-gold {
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .btn-primary {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 0.5rem;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #062119;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 0.85rem 1.6rem;
+      padding: 0.9rem 1.65rem;
       border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #051c15;
+      font-weight: 600;
       font-size: 0.95rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s ease;
     }
 
-    .btn-gold:hover {
+    .btn-primary:hover {
       transform: translateY(-2px);
     }
 
-    /* Floating Music Button */
-    #music-toggle {
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.55rem;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--gold-light);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(217, 179, 102, 0.14);
+      transform: translateY(-2px);
+    }
+
+    .footer-dua {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+    }
+
+    /* Floating Audio Control */
+    #audio-btn {
       position: fixed;
       right: 18px;
       bottom: 18px;
-      z-index: 40;
+      z-index: 50;
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.7rem 1.1rem;
+      gap: 0.6rem;
+      padding: 0.75rem 1.15rem;
       border-radius: 999px;
       border: 1px solid var(--gold);
-      background: rgba(6, 33, 25, 0.92);
-      color: var(--gold-bright);
+      background: rgba(5, 28, 21, 0.94);
+      color: var(--gold-light);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 500;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(8px);
     }
 
-    .eq-bars {
+    .bars {
       display: inline-flex;
       align-items: flex-end;
-      gap: 2px;
+      gap: 2.5px;
       height: 14px;
     }
 
-    .eq-bars span {
+    .bars i {
+      display: block;
       width: 3px;
       height: 5px;
-      background: var(--gold-bright);
+      background: var(--gold-light);
       border-radius: 2px;
       transition: height 0.2s ease;
     }
 
-    #music-toggle.playing .eq-bars span:nth-child(1) {
-      height: 13px;
-    }
-    #music-toggle.playing .eq-bars span:nth-child(2) {
-      height: 8px;
-    }
-    #music-toggle.playing .eq-bars span:nth-child(3) {
-      height: 14px;
-    }
+    #audio-btn.playing .bars i:nth-child(1) { height: 13px; }
+    #audio-btn.playing .bars i:nth-child(2) { height: 8px; }
+    #audio-btn.playing .bars i:nth-child(3) { height: 14px; }
   </style>
 </head>
 <body>
-  <div class="bg-pattern"></div>
+  <div class="stars-layer"></div>
 
-  <!-- Background Audio File from GitHub Repository Root -->
-  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+  <!-- Custom Uploaded Song -->
+  <audio id="wedding-audio" src="song.mp3" loop preload="auto"></audio>
 
-  <!-- Opening Cover -->
-  <div id="cover">
-    <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-    <div class="cover-sub">Nikkah Invitation</div>
-    <div class="cover-names">
+  <!-- Opening Wax Seal Cover -->
+  <div id="seal-overlay">
+    <div class="seal-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="seal-tagline">You Are Cordially Invited</div>
+    <div class="seal-couple">
       Shahana
-      <span>&amp;</span>
+      <em>&amp;</em>
       Mohammed K
     </div>
-    <button id="open-btn" class="wax-seal-btn" type="button">Tap to Open</button>
+    <button id="seal-open-btn" class="wax-btn" type="button">Tap to Open</button>
   </div>
 
-  <!-- Invitation Body -->
-  <main>
-    <section class="arch-card reveal">
-      <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-      <div class="label-gold">Assalamu Alaikum Warahmatullahi Wabarakatuh</div>
-      <p class="dua-text">
+  <!-- Top Hanging Lanterns -->
+  <div class="lanterns-bar" aria-hidden="true">
+    <div class="lantern left">
+      <div class="lantern-cord"></div>
+      <div class="lantern-cap"></div>
+      <div class="lantern-body"></div>
+      <div class="lantern-tip"></div>
+    </div>
+    <div class="lantern right">
+      <div class="lantern-cord"></div>
+      <div class="lantern-cap"></div>
+      <div class="lantern-body"></div>
+      <div class="lantern-tip"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Hero Arch -->
+    <section class="hero-arch reveal">
+      <div class="arabic-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="eyebrow">Assalamu Alaikum Warahmatullahi Wabarakatuh</div>
+      <p class="quran-quote">
         “And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.”
       </p>
-      <div class="label-gold">Together With Their Families</div>
 
-      <div class="couple-grid">
-        <div class="person-box">
-          <h2>Shahana</h2>
-          <p>D/o Hameed &amp; Sulaikha</p>
-          <p>Grand D/o Muhammad &amp; Abubackar (late)</p>
-          <p>Ponnambathel (H), Cheravalloor</p>
+      <div class="eyebrow">Request The Honour Of Your Presence At The Nikkah Of</div>
+      <div class="names-showcase">
+        <div class="name-big">Shahana</div>
+        <div class="connector">&amp;</div>
+        <div class="name-big">Mohammed K</div>
+      </div>
+      <div class="gold-divider"></div>
+      <p style="color: var(--cream-soft); font-size: 0.96rem;">
+        With prayers for lifelong barakah, love, and harmony
+      </p>
+    </section>
+
+    <!-- Bride & Groom Family Details -->
+    <section class="family-grid reveal">
+      <div class="card">
+        <div class="role-tag">The Bride</div>
+        <h2>Shahana</h2>
+        <p><strong>D/o</strong> Hameed &amp; Sulaikha</p>
+        <p><strong>Grand D/o</strong> Muhammad &amp; Abubackar (late)</p>
+        <p>Ponnambathel (H), Cheravalloor</p>
+      </div>
+
+      <div class="card">
+        <div class="role-tag">The Groom</div>
+        <h2>Mohammed K</h2>
+        <p><strong>S/o</strong> Sulfikar &amp; Saira</p>
+        <p><strong>Grand S/o</strong> Ammu (late) &amp; Ahmed Kutty Haji (late)</p>
+        <p>Parappil (H), Kadikkad, Punnayurkulam</p>
+      </div>
+    </section>
+
+    <!-- Date, Hijri & Countdown -->
+    <section class="card event-section reveal">
+      <div class="eyebrow">Nikkah Ceremony</div>
+      <div class="date-main">Sunday, 17 January 2027</div>
+      <div class="hijri-main">9 Sha'ban 1448 AH</div>
+      <div class="time-pill">Nikkah at 11:00 AM</div>
+
+      <div class="countdown" aria-label="Countdown to Nikkah">
+        <div class="time-box">
+          <div id="cd-days" class="time-num">00</div>
+          <div class="time-lbl">Days</div>
         </div>
-
-        <div class="amp">&amp;</div>
-
-        <div class="person-box">
-          <h2>Mohammed K</h2>
-          <p>S/o Sulfikar &amp; Saira</p>
-          <p>Grand S/o Ammu (late) &amp; Ahmed Kutty Haji (late)</p>
-          <p>Parappil (H), Kadikkad, Punnayurkulam</p>
+        <div class="time-box">
+          <div id="cd-hours" class="time-num">00</div>
+          <div class="time-lbl">Hours</div>
+        </div>
+        <div class="time-box">
+          <div id="cd-mins" class="time-num">00</div>
+          <div class="time-lbl">Minutes</div>
+        </div>
+        <div class="time-box">
+          <div id="cd-secs" class="time-num">00</div>
+          <div class="time-lbl">Seconds</div>
         </div>
       </div>
     </section>
 
-    <section class="section-card reveal">
-      <div class="label-gold">Nikkah Ceremony</div>
-      <div class="date-display">Sunday, 17 January 2027</div>
-      <div class="hijri-date">9 Sha'ban 1448 AH</div>
-      <div class="time-badge">11:00 AM</div>
+    <!-- Venue & Actions -->
+    <section class="card reveal">
+      <div class="eyebrow">Wedding Venue</div>
+      <div class="venue-title">Sneha Auditorium</div>
+      <div class="venue-place">Changaramkulam</div>
 
-      <div class="countdown-grid" aria-label="Countdown to Nikkah">
-        <div class="count-box">
-          <div id="days" class="count-num">00</div>
-          <div class="count-label">Days</div>
-        </div>
-        <div class="count-box">
-          <div id="hours" class="count-num">00</div>
-          <div class="count-label">Hours</div>
-        </div>
-        <div class="count-box">
-          <div id="minutes" class="count-num">00</div>
-          <div class="count-label">Minutes</div>
-        </div>
-        <div class="count-box">
-          <div id="seconds" class="count-num">00</div>
-          <div class="count-label">Seconds</div>
-        </div>
+      <div class="actions-row">
+        <a
+          class="btn-primary"
+          href="https://maps.app.goo.gl/w9g1fUt1HCFADgDB8?g_st=ac"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Maps Location
+        </a>
+        <button id="add-cal-btn" class="btn-secondary" type="button">
+          Save to Calendar (.ics)
+        </button>
       </div>
     </section>
 
-    <section class="section-card reveal">
-      <div class="label-gold">Venue &amp; Location</div>
-      <div class="venue-name">Sneha Auditorium</div>
-      <div class="venue-sub">Changaramkulam</div>
-      <a
-        class="btn-gold"
-        href="https://maps.app.goo.gl/w9g1fUt1HCFADgDB8?g_st=ac"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Open in Google Maps
-      </a>
-    </section>
-  </main>
+    <div class="footer-dua reveal">
+      Barakallahu Lakuma wa Baraka Alaikuma wa Jama'a Bainakuma fi Khair
+    </div>
+  </div>
 
-  <!-- Music Toggle Button -->
-  <button id="music-toggle" type="button" aria-label="Toggle background music">
-    <span class="eq-bars"><span></span><span></span><span></span></span>
-    <span id="music-label">Play Music</span>
+  <!-- Floating Music Button -->
+  <button id="audio-btn" type="button" aria-label="Toggle music">
+    <span class="bars"><i></i><i></i><i></i></span>
+    <span id="audio-text">Play Song</span>
   </button>
 
   <script>
-    const cover = document.getElementById('cover');
-    const openBtn = document.getElementById('open-btn');
-    const audio = document.getElementById('bg-music');
-    const musicToggle = document.getElementById('music-toggle');
-    const musicLabel = document.getElementById('music-label');
+    const overlay = document.getElementById('seal-overlay');
+    const openBtn = document.getElementById('seal-open-btn');
+    const audio = document.getElementById('wedding-audio');
+    const audioBtn = document.getElementById('audio-btn');
+    const audioText = document.getElementById('audio-text');
 
-    function updateMusicUI(isPlaying) {
-      if (isPlaying) {
-        musicToggle.classList.add('playing');
-        musicLabel.textContent = 'Music On';
+    function setPlayingState(playing) {
+      if (playing) {
+        audioBtn.classList.add('playing');
+        audioText.textContent = 'Song On';
       } else {
-        musicToggle.classList.remove('playing');
-        musicLabel.textContent = 'Play Music';
+        audioBtn.classList.remove('playing');
+        audioText.textContent = 'Play Song';
       }
     }
 
     openBtn.addEventListener('click', () => {
-      cover.classList.add('opened');
-      audio.play().then(() => {
-        updateMusicUI(true);
-      }).catch(() => {
-        updateMusicUI(false);
-      });
+      overlay.classList.add('open');
+      audio.play().then(() => setPlayingState(true)).catch(() => setPlayingState(false));
     });
 
-    musicToggle.addEventListener('click', () => {
+    audioBtn.addEventListener('click', () => {
       if (audio.paused) {
-        audio.play().then(() => updateMusicUI(true)).catch(() => updateMusicUI(false));
+        audio.play().then(() => setPlayingState(true)).catch(() => setPlayingState(false));
       } else {
         audio.pause();
-        updateMusicUI(false);
+        setPlayingState(false);
       }
     });
 
-    audio.addEventListener('play', () => updateMusicUI(true));
-    audio.addEventListener('pause', () => updateMusicUI(false));
+    audio.addEventListener('play', () => setPlayingState(true));
+    audio.addEventListener('pause', () => setPlayingState(false));
 
-    // Scroll reveal animation
-    const observer = new IntersectionObserver(
+    // Scroll Animation Observer
+    const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+            entry.target.classList.add('show');
           }
         });
       },
       { threshold: 0.12 }
     );
 
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-    // Countdown to 17 Jan 2027, 11:00 AM IST (+05:30)
-    const targetDate = new Date('2027-01-17T11:00:00+05:30').getTime();
-    const daysEl = document.getElementById('days');
-    const hoursEl = document.getElementById('hours');
-    const minutesEl = document.getElementById('minutes');
-    const secondsEl = document.getElementById('seconds');
+    // Countdown Timer: 17 Jan 2027, 11:00 AM IST (+05:30)
+    const weddingTime = new Date('2027-01-17T11:00:00+05:30').getTime();
+    const dEl = document.getElementById('cd-days');
+    const hEl = document.getElementById('cd-hours');
+    const mEl = document.getElementById('cd-mins');
+    const sEl = document.getElementById('cd-secs');
 
-    function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, targetDate - now);
+    function tickCountdown() {
+      const diff = Math.max(0, weddingTime - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
 
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      daysEl.textContent = String(d).padStart(2, '0');
-      hoursEl.textContent = String(h).padStart(2, '0');
-      minutesEl.textContent = String(m).padStart(2, '0');
-      secondsEl.textContent = String(s).padStart(2, '0');
+      dEl.textContent = String(days).padStart(2, '0');
+      hEl.textContent = String(hours).padStart(2, '0');
+      mEl.textContent = String(mins).padStart(2, '0');
+      sEl.textContent = String(secs).padStart(2, '0');
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+
+    // Download .ics Calendar Invite
+    document.getElementById('add-cal-btn').addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Nikkah Invitation//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270117T053000Z',
+        'DTEND:20270117T083000Z',
+        'SUMMARY:Nikkah — Shahana & Mohammed K',
+        'LOCATION:Sneha Auditorium, Changaramkulam',
+        'DESCRIPTION:Nikkah ceremony of Shahana & Mohammed K on 17 Jan 2027 at 11:00 AM.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Shahana-Mohammed-K-Nikkah.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
   </script>
 </body>
 </html>
